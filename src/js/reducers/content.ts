@@ -1,4 +1,4 @@
-import { createSlice, current, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, current, Draft, PayloadAction } from '@reduxjs/toolkit';
 import customTheme from '../theme';
 import { Theme } from '@mui/material';
 import { Accepted, Visitor } from '../types/global';
@@ -128,7 +128,7 @@ const contentSlice = createSlice({
   initialState: initial,
   reducers: {
     updateTheme(state, action: PayloadAction<'light' | 'dark'>) {
-      state.theme = { mode: action.payload, theme: customTheme(action.payload) };
+      state.theme = { mode: action.payload, theme: customTheme(action.payload) as Draft<Theme> };
     },
     updateConfig(state, action: PayloadAction<ContentState['config']>) {
       state.config = action.payload;

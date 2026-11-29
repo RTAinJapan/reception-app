@@ -62,11 +62,11 @@ export type CustomeProps = {
   message: string;
   variant: 'success' | 'warning' | 'error' | 'info';
   closable: boolean;
-  onClose: (event: React.SyntheticEvent<any>, reason: string) => void;
+  onClose: () => void;
 };
 
 type PropsType = ReturnType<typeof mapStateToProps>;
-const CustomizedSnackbars: React.FC<CustomeProps> = (props: CustomeProps & PropsType) => {
+const CustomizedSnackbars = (props: CustomeProps & PropsType) => {
   const { classes } = useStyles();
   const Icon = variantIcon[props.variant];
 
@@ -81,7 +81,7 @@ const CustomizedSnackbars: React.FC<CustomeProps> = (props: CustomeProps & Props
       // 既定ではウィンドウ非フォーカス時に自動消去タイマーが一時停止し、ページ表示直後や
       // モバイルで消えないことがある。フォーカスに関係なく数秒で消すため無効化する。
       disableWindowBlurListener
-      onClose={props.closable ? props.onClose : undefined}
+      onClose={props.closable ? () => props.onClose() : undefined}
     >
       <SnackbarContent
         style={{ background: snackbarBackground[props.variant].backgroundColor, color: 'white' }}

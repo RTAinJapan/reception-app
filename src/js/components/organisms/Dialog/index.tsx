@@ -79,19 +79,19 @@ const App: React.FC<PropsType> = (props: PropsType) => {
           <Button
             className={classes.button}
             variant={'contained'}
-            onClick={props.clickNo}
+            onClick={() => props.clickNo(undefined)}
             style={{ backgroundColor: compColor(props.theme.palette.background.paper), color: compColor(props.theme.palette.text.primary) }}
           >
             {label.no}
           </Button>
-          <Button className={classes.button} variant={'contained'} color={'primary'} onClick={props.clickYes}>
+          <Button className={classes.button} variant={'contained'} color={'primary'} onClick={() => props.clickYes(undefined)}>
             {label.yes}
           </Button>
         </>
       );
     } else {
       return (
-        <Button className={classes.button} variant={'contained'} color={'primary'} onClick={props.clickClose}>
+        <Button className={classes.button} variant={'contained'} color={'primary'} onClick={() => props.clickClose()}>
           {label.ok}
         </Button>
       );
@@ -102,7 +102,7 @@ const App: React.FC<PropsType> = (props: PropsType) => {
     if (detail) {
       return (
         <ThemeProvider theme={theme}>
-          <TextField maxRows={10} rows={5} variant={'filled'} multiline={true} defaultValue={detail} InputProps={{ readOnly: true }} fullWidth={true} />
+          <TextField maxRows={10} rows={5} variant={'filled'} multiline={true} defaultValue={detail} slotProps={{ input: { readOnly: true } }} fullWidth={true} />
         </ThemeProvider>
       );
     } else {

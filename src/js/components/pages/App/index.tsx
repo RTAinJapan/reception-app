@@ -78,7 +78,7 @@ const App: React.FC<PropsType> = (props: PropsType) => {
         ) : (
           <div className={classes.login}>
             <Modal open={true}>
-              <Button color={'primary'} variant={'contained'} onClick={props.loginDiscord} disabled={props.status !== 'ok'}>
+              <Button color={'primary'} variant={'contained'} onClick={() => props.loginDiscord()} disabled={props.status !== 'ok'}>
                 Discordでログイン
               </Button>
             </Modal>

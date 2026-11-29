@@ -17,7 +17,7 @@ export const fetchJson = async <T>(url: string, headers: any = {}): Promise<T> =
     }
     const config = await result.json();
     return config as T;
-  } catch (e) {
+  } catch (e: any) {
     console.error(e);
     throw new Error(`通信エラーが発生しました。url=${url} ${e.message}`);
   }
@@ -38,7 +38,7 @@ export const postJson = async <T>(url: string, body: object, headers: any = {}):
       throw new Error(`HTTP ${result.status} ${result.statusText}`);
     }
     return (await result.json()) as T;
-  } catch (e) {
+  } catch (e: any) {
     console.error(e);
     throw new Error(`通信エラーが発生しました。url=${url} ${e.message}`);
   }

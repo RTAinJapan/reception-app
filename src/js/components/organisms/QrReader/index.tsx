@@ -4,7 +4,7 @@ import { makeStyles } from 'tss-react/mui';
 import * as actions from '../../../actions';
 import { RootState } from '../../../reducers';
 import jsQR from 'jsqr';
-import { readBarcodes, prepareZXingModule } from 'zxing-wasm/reader';
+import { readBarcodes, prepareZXingModule, type ReaderOptions } from 'zxing-wasm/reader';
 import zxingWasmUrl from 'zxing-wasm/reader/zxing_reader.wasm?url';
 import { QRCodeRenderersOptions } from 'qrcode';
 import { Button, MenuItem, Select, SelectChangeEvent, Typography } from '@mui/material';
@@ -24,8 +24,8 @@ prepareZXingModule({
 // 既定では tryHarder/tryRotate/tryInvert/tryDownscale が全て true で重いため、
 // スタッフ私物の低スペック端末も考慮してこれらを無効化する。
 // 反射・照明ムラに効く LocalAverage（HybridBinarizer）は既定のまま活かす。
-const ZXING_OPTIONS = {
-  formats: ['QRCode'] as const,
+const ZXING_OPTIONS: ReaderOptions = {
+  formats: ['QRCode'],
   tryHarder: false,
   tryRotate: false,
   tryInvert: false,

@@ -15,7 +15,7 @@ export interface ReactQRCodeColors {
 }
 
 function useQRCode({ ...props }: ReactQRCodeProps) {
-  const inputRef = useRef();
+  const inputRef = useRef<HTMLCanvasElement>(null);
   const { text, data } = props;
 
   const [dataUrl, setDataUrl] = React.useState('');
@@ -79,7 +79,7 @@ function useQRCode({ ...props }: ReactQRCodeProps) {
   }
 }
 
-function App(props: ReactQRCodeProps): JSX.Element {
+function App(props: ReactQRCodeProps): React.JSX.Element {
   if (!props.data || props.data.length === 0) return <div />;
 
   const ret = useQRCode({

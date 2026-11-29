@@ -1,5 +1,4 @@
--- reception-server の sql/01.table.sql は receptiondb スキーマにテーブルを作成するが、
--- CREATE SCHEMA が無いためローカルでは補う（DB 自体は POSTGRES_DB=receptiondb で作成済み）。
+-- reception-server の sql/01.table.sql 相当（DB 自体は POSTGRES_DB=receptiondb で作成済み）。
 CREATE SCHEMA IF NOT EXISTS receptiondb;
 
 -- 観客データ

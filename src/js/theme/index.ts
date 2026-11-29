@@ -4,14 +4,6 @@ import { createTheme } from '@mui/material/styles';
 const lighttheme = createTheme({
   // MaterialUIのCSSを上書きする
   components: {
-    MuiGrid: {
-      styleOverrides: {
-        item: {
-          padding: 12,
-          width: '100%',
-        },
-      },
-    },
     MuiTab: {
       styleOverrides: {
         wrapped: {
@@ -33,14 +25,6 @@ const lighttheme = createTheme({
 const darktheme = createTheme({
   // MaterialUIのCSSを上書きする
   components: {
-    MuiGrid: {
-      styleOverrides: {
-        item: {
-          padding: 12,
-          width: '100%',
-        },
-      },
-    },
     MuiTab: {
       styleOverrides: {
         wrapped: {

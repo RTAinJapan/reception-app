@@ -34,7 +34,7 @@ const NavTabs: React.FC<React.PropsWithChildren<ComponentProps>> = (props) => {
   const { classes } = useStyles();
   const [tabIndex, setTabIndex] = React.useState(1);
 
-  const handleChange = (event: React.ChangeEvent, newValue: any) => {
+  const handleChange = (event: React.SyntheticEvent, newValue: any) => {
     setTabIndex(newValue);
 
     // 他から呼び出すいい手段が無かった

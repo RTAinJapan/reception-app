@@ -1,8 +1,8 @@
 {
   "api": {
-    "accepted": "http://localhost:13001/accepted",
-    "visitor": "http://localhost:13001/visitor",
-    "badgeholder": "http://localhost:13001/badgeholder",
+    "accepted": "http://localhost:13000/accepted",
+    "visitor": "http://localhost:13000/visitor",
+    "badgeholder": "http://localhost:13000/badgeholder",
     "token": ""
   },
   "discord": {
