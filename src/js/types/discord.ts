@@ -1,13 +1,15 @@
 /**
  * ユーザ
- * @see https://discordapp.com/developers/docs/resources/user#user-object
+ * @see https://discord.com/developers/docs/resources/user#user-object
  */
 export type DiscordUser = {
   /** the user's id	identify */
   id: string;
   /** the user's username, not unique across the platform	identify */
   username: string;
-  /** the user's 4-digit discord-tag	identify */
+  /** the user's display name, if it is set. For bots, this is the application name */
+  global_name?: string | null;
+  /** the user's Discord-tag (移行済みのユーザーは "0") */
   discriminator: string;
   /** the user's avatar hash	identify */
   avatar?: string;

@@ -8,7 +8,7 @@
   "discord": {
     "enable": true,
     "config": {
-      "baseUrl": "https://discord.com/api",
+      "baseUrl": "https://discord.com/api/v10",
       "clientId": "Discord アプリケーションの Client ID",
       "redirectUrl": "https://example.com/reception/login/discord/",
       "scope": "identify guilds"

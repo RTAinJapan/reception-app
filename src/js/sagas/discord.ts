@@ -3,7 +3,10 @@ import { select, call, put } from 'redux-saga/effects';
 import * as actions from '../actions';
 import { RootState } from '../reducers';
 
-const baseUrl = 'https://discordapp.com/api/v6';
+/** Discord API (v10) */
+const baseUrl = 'https://discord.com/api/v10';
+/** OAuth2 の認可画面 */
+const authorizeUrl = 'https://discord.com/oauth2/authorize';
 
 /** Discord認証でトークンをもらうページに遷移する */
 export function* oauthDiscord() {
@@ -11,7 +14,14 @@ export function* oauthDiscord() {
   const config: RootState['content']['config']['discord']['config'] = state.content.config.discord.config;
 
   const discordState = Math.random() * 100000000;
-  const url = `https://discordapp.com/api/oauth2/authorize?response_type=token&client_id=${config.clientId}&state=${discordState}&scope=${config.scope}&redirect_uri=${encodeURIComponent(config.redirectUrl)}`;
+  const params = new URLSearchParams({
+    response_type: 'token',
+    client_id: config.clientId,
+    state: String(discordState),
+    scope: config.scope,
+    redirect_uri: config.redirectUrl,
+  });
+  const url = `${authorizeUrl}?${params.toString()}`;
   window.location.replace(url);
 }
 
@@ -37,7 +47,7 @@ export const saveToken = async (config: RootState['content']['config']['discord'
  */
 const getAccessToken = async (config: RootState['content']['config']['discord']['config'], code: string): Promise<OAuthToken | null> => {
   try {
-    const url = `${config.baseUrl}/oauth2/token`;
+    const url = `${config.baseUrl || baseUrl}/oauth2/token`;
 
     const body = {
       scope: config.scope,
