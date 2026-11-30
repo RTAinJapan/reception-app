@@ -10,17 +10,49 @@ import { converDate } from '../../../sagas/common';
 import Modal from '../../molecules/Modal';
 import RefreshIcon from '@mui/icons-material/Refresh';
 
-const useStyles = makeStyles()({
+const useStyles = makeStyles()((theme) => ({
   root: {
     display: 'flex',
     position: 'relative',
+  },
+  // 単体表示モーダル
+  detail: {
+    width: 'min(90vw, 360px)',
+    boxSizing: 'border-box',
+    padding: 20,
+  },
+  // ラベルと値を2列に並べ、縦を揃える
+  detailList: {
+    display: 'grid',
+    gridTemplateColumns: 'max-content minmax(0, 1fr)',
+    columnGap: 16,
+    rowGap: 10,
+    margin: 0,
+    '& dt': {
+      color: theme.palette.text.secondary,
+      fontSize: '0.875rem',
+      lineHeight: 1.6,
+    },
+    '& dd': {
+      margin: 0,
+      lineHeight: 1.6,
+      fontWeight: 600,
+      // 長い値はモーダル内で折り返す
+      overflowWrap: 'anywhere',
+      wordBreak: 'break-word',
+    },
+  },
+  code: {
+    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    fontWeight: 'normal !important' as any,
+    wordBreak: 'break-all !important' as any,
   },
   reloadButton: {
     position: 'absolute !important' as any,
     bottom: '6em',
     right: '1em',
   },
-});
+}));
 
 type ComponentProps = ReturnType<typeof mapStateToProps>;
 type ActionProps = typeof mapDispatchToProps;
@@ -212,11 +244,17 @@ const App: React.FC<PropsType> = (props: PropsType) => {
 
       {/* 単体表示 */}
       <Modal open={isShowModal} modalClose={closeModal}>
-        <Paper style={{ height: '150px', width: '300px', padding: 20, maxWidth: '600px' }}>
-          <div>名前：{showVisitor.name}</div>
-          <div>区分：{showVisitor.category}</div>
-          <div>コード：{showVisitor.code}</div>
-          <div>受付日時：{converDate(acceptedList[showVisitor.code])}</div>
+        <Paper className={classes.detail}>
+          <dl className={classes.detailList}>
+            <dt>名前</dt>
+            <dd>{showVisitor.name}</dd>
+            <dt>区分</dt>
+            <dd>{showVisitor.category}</dd>
+            <dt>コード</dt>
+            <dd className={classes.code}>{showVisitor.code}</dd>
+            <dt>受付日時</dt>
+            <dd>{acceptedList[showVisitor.code] ? converDate(acceptedList[showVisitor.code]) : '未受付'}</dd>
+          </dl>
         </Paper>
       </Modal>
     </>
