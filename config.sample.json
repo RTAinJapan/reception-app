@@ -1,0 +1,19 @@
+{
+  "api": {
+    "visitor": "https://example.com/reception-server/index.php/visitor",
+    "badgeholder": "https://example.com/reception-server/index.php/badgeholder",
+    "accepted": "https://example.com/reception-server/index.php/accepted",
+    "token": "reception-server の READ_TOKEN"
+  },
+  "discord": {
+    "enable": true,
+    "config": {
+      "baseUrl": "https://discord.com/api",
+      "clientId": "Discord アプリケーションの Client ID",
+      "redirectUrl": "https://example.com/reception/login/discord/",
+      "scope": "identify guilds"
+    },
+    "guild": "Discord サーバーID",
+    "users": ["受付アプリを使える Discord ユーザーID"]
+  }
+}
