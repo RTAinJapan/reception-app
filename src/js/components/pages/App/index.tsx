@@ -68,7 +68,6 @@ const App: React.FC<PropsType> = (props: PropsType) => {
   return (
     <ThemeProvider theme={props.theme}>
       <Paper className={classes.root}>
-        <div className={'SW-update-dialog'} />
         {props.status !== 'initialize' && props.discord.username ? (
           <NavTabs tabs={tabs} style={{ top: 0 }}>
             <QrReader />
