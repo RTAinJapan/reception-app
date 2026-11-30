@@ -43,7 +43,8 @@ try {
   const pageErrors = [];
   const badResponses = [];
 
-  const browser = await chromium.launch();
+  // CHROMIUM_PATH を指定するとインストール済みの Chromium を使う（未指定なら Playwright 同梱版）
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const context = await browser.newContext();
   // カメラ許可は与えるが、ヘッドレスにデバイスは無い = 「許可済みだがカメラ無し」を再現
   await context.grantPermissions(['camera'], { origin: BASE });

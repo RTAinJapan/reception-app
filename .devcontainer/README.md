@@ -9,12 +9,12 @@ reception-app のフロントエンド開発を、**実環境の API サーバ�
 | サービス | 役割 | ポート(host) |
 | --- | --- | --- |
 | `app` | reception-app の開発コンテナ（VS Code がアタッチ） | 8080 (Vite) |
-| `appdata` | データ取得＋受付登録（フロントが叩く本体）。`GET /visitor /badgeholder /accepted`, `POST /accepted` | 13001 |
+| `server` | reception-server の `server/`（フロントが叩く本体）。`GET /visitor /badgeholder /accepted`, `POST /accepted` など | 13000 |
 | `db` | PostgREST（reception-server が参照する "db"）。本番は AWS RDS だがローカルは下の postgres を見る | - |
 | `postgres` | 共有DB本体。初回に `db/init/*.sql` でスキーマ＋サンプルデータ投入 | - |
-| `register` | 名簿登録＋メール送信。フロントは直接使わないため既定では起動しない（`profile: full`） | 13000 |
 
-> reception-server の `appdata` / `register` は `.devcontainer/.cache/reception-server`（devcontainer 起動前に自動 clone）からビルドします。**初回ビルドはインターネット接続が必要**です。
+> reception-server の `server` は `.devcontainer/.cache/reception-server`（devcontainer 起動前に自動 clone）からビルドします。**初回ビルドはインターネット接続が必要**です。
+> 特定のブランチ/タグを使う場合は、ホスト側で環境変数 `RECEPTION_SERVER_REF` を指定してから起動してください（既に clone 済みの場合は `.devcontainer/.cache` を削除）。
 
 ## 使い方
 
@@ -27,12 +27,12 @@ reception-app のフロントエンド開発を、**実環境の API サーバ�
    - `npm run dev` がホストから繋がらない場合は `npm run start:remote`（0.0.0.0 で待受）を使う。
 
 `postCreateCommand` が `npm ci` と、ローカル用 `public/config.json` の生成を行います。
-この config は API をローカル `appdata`（13001）に向け、**Discord 認証をスキップ**（`discord.enable=false`）します。
+この config は API をローカル `server`（13000）に向け、**Discord 認証をスキップ**（`discord.enable=false`）します。
 
 ## サンプルデータ / DB
 
 - `db/init/00-schema.sql`：`receptiondb` スキーマと `visitor` / `badgeholder` / `accepted` テーブル
-  （reception-server の `sql/01.table.sql` 相当＋`CREATE SCHEMA`）。
+  （reception-server の `sql/01.table.sql` 相当）。
 - `db/init/10-seed.sql`：サンプルの観客・名札持ち（QRの値は `CODE001` など）。
 - 受付（`POST /accepted`）したデータは `postgres` のボリュームに残ります。
   **DBを初期状態へ戻す**には：
@@ -40,12 +40,13 @@ reception-app のフロントエンド開発を、**実環境の API サーバ�
   docker compose -f .devcontainer/docker-compose.yml down -v
   ```
 
-## register も動かしたい場合（任意）
+> PostgreSQL を 16 から 19 に上げたため、以前の devcontainer のボリュームが残っていると起動できません。
+> その場合は上記の `down -v` でボリュームを削除してください。
 
-フロント開発には不要ですが、名簿登録/メールの機能部も起動できます：
-```
-docker compose -f .devcontainer/docker-compose.yml --profile full up -d register
-```
+## トークン / 名簿登録・メール送信
+
+ローカルの `server` はトークン未設定のため、認証なしで全APIにアクセスできます。
+名簿登録（`POST /visitor /badgeholder`）やメール送信（`POST /mail`）も同じ `server` で動きます。
 `AWS_*` はダミーです。実際のメール送信を試す場合のみ本物の値を設定してください。
 
 ## QR の動作確認

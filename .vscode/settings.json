@@ -1,14 +1,12 @@
 {
-  // --- ESLint (flat config / TypeScript 設定) ---
-  "eslint.useFlatConfig": true,
-  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+  // --- Lint は oxlint（.oxlintrc.json）。oxc 拡張機能でエディタ上に表示する ---
 
   // --- 保存時に整形＋自動修正 ---
-  // Prettier で整形（.prettierrc.json を自動参照）し、ESLint の自動修正も実行する
+  // Prettier で整形（.prettierrc.json を自動参照）し、oxlint の自動修正も実行する
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
+    "source.fixAll.oxc": "explicit"
   },
 
   // --- 言語別フォーマッタを Prettier に統一 ---
@@ -27,9 +25,8 @@
     "files.trimTrailingWhitespace": false
   },
 
-  // --- プロジェクトの TypeScript / 改行コード等を揃える ---
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "typescript.enablePromptUseWorkspaceTsdk": true,
+  // --- 改行コード等を揃える ---
+  // TypeScript 7 は VS Code 用の tsserver を同梱しないため typescript.tsdk は指定しない
   "files.eol": "\n",
   "files.insertFinalNewline": true,
   "files.trimTrailingWhitespace": true,

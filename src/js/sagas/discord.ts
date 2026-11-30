@@ -132,7 +132,7 @@ export function* loginCheck() {
       yield call(logoutDiscord);
     }
     yield put(actions.updateStatus('ok'));
-  } catch (e) {
+  } catch (e: any) {
     yield put(actions.closeNotify());
     yield put(actions.changeDialog({ show: true, type: 'error', message: e.message }));
     yield call(logoutDiscord);
