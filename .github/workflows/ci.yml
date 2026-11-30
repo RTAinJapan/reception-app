@@ -55,6 +55,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # 配置時に config.json を作る元として、設定のサンプルも含める
+      - name: Add config.sample.json to build
+        run: cp config.sample.json build/
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:

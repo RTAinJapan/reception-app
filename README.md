@@ -53,6 +53,8 @@ npm run build
 
 `build/` の中身を Web サーバーの任意の場所に配置する。相対パスで動くので、サブディレクトリに置いてもよい。
 
+GitHub Actions の CI でビルドした成果物（Artifacts の `build-<コミットID>`）をダウンロードして配置してもよい。成果物には `config.sample.json` も含まれている。
+
 `public/config.json`（開発用の設定）があるとビルド時に `build/` へコピーされるため、本番用の `config.json` で上書きすること。
 
 ### 4. config.json を置く
@@ -70,7 +72,7 @@ npm run build
   "discord": {
     "enable": true,
     "config": {
-      "baseUrl": "https://discord.com/api",
+      "baseUrl": "https://discord.com/api/v10",
       "clientId": "Discord アプリケーションの Client ID",
       "redirectUrl": "https://example.com/reception/login/discord/",
       "scope": "identify guilds"
@@ -89,7 +91,7 @@ npm run build
 | `discord.config.clientId` | Discord アプリケーションの Client ID |
 | `discord.config.redirectUrl` | 手順2で登録したリダイレクト先。Discord に登録した値と完全に一致させる |
 | `discord.config.scope` | `identify guilds`（ユーザー情報と所属サーバーの取得に使う） |
-| `discord.config.baseUrl` | Discord API の URL。通常のログインでは使わない（`https://discord.com/api` のままでよい） |
+| `discord.config.baseUrl` | Discord API の URL。通常のログインでは使わない（`https://discord.com/api/v10` のままでよい。空の場合も v10 を使う） |
 | `discord.guild` | 所属を必須とする Discord サーバー(ギルド)ID |
 | `discord.users` | 受付アプリを使える Discord ユーザーIDの配列 |
 
